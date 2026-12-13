@@ -1,0 +1,24 @@
+# Kitsune configuration — defaults, overridden by config.local.toml and
+# data/settings.json (written by the UI settings panel).
+
+[server]
+host = "127.0.0.1"
+port = 8157
+
+[security]
+allow_localhost = true                 # seamless loopback access; require token for remote clients
+
+[engine]
+base_url = "http://localhost:8080/v1"  # PolyStrata / llama.cpp / OpenAI-compatible server
+model = ""                             # empty = first model from /v1/models
+api_key = ""
+
+[context]
+compact_after_tokens = 48000           # estimated; model ctx is 131k
+keep_recent_messages = 8
+
+[memory]
+extraction = true                      # idle background memory extraction
+
+[tools]
+auto_approve = false                   # require approval for risky tools
